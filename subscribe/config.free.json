@@ -89,7 +89,7 @@
         "push_to": ["free"]
       }
     ],
-    "pages": [],
+    "pages": [{"enable": true, "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en", "include": "", "exclude": "", "paged": false, "placeholder": "", "start": 1, "end": 1, "task": {"rename": ""}, "push_to": ["free"]}, {"enable": true, "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt", "include": "", "exclude": "", "paged": false, "placeholder": "", "start": 1, "end": 1, "task": {"rename": ""}, "push_to": ["free"]}, {"enable": true, "url": "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs", "include": "", "exclude": "", "paged": false, "placeholder": "", "start": 1, "end": 1, "task": {"rename": ""}, "push_to": ["free"]}, {"enable": true, "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt", "include": "", "exclude": "", "paged": false, "placeholder": "", "start": 1, "end": 1, "task": {"rename": ""}, "push_to": ["free"]}, {"enable": true, "url": "https://raw.githubusercontent.com/free18/v2ray/main/v.txt", "include": "", "exclude": "", "paged": false, "placeholder": "", "start": 1, "end": 1, "task": {"rename": ""}, "push_to": ["free"]}]
     "scripts": []
   },
   "groups": {

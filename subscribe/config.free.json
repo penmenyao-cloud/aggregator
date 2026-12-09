@@ -1,5 +1,17 @@
 {
-  "sites": [],
+  "sites": [
+    {
+      "name": "fixed-subs",
+      "subscribe": [
+        "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en",
+        "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
+        "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
+        "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt",
+        "https://raw.githubusercontent.com/free18/v2ray/main/v.txt"
+      ],
+      "push_to": ["free"]
+    }
+  ],
   "crawl": {
     "enable": true,
     "exclude": "",
@@ -12,7 +24,8 @@
     "task": {
       "rename": "",
       "include": "",
-      "exclude": ""
+      "exclude": "",
+      "push_to": ["free"]
     },
     "telegram": {
       "enable": false,

@@ -38,7 +38,7 @@
     },
     "github": {
       "enable": true,
-      "pages": 2,
+      "pages": 5,
       "push_to": ["free"],
       "exclude": "",
       "exclude_repos": []
@@ -47,7 +47,48 @@
       "enable": false,
       "users": {}
     },
-    "repositories": [],
+    "repositories": [
+      {
+        "enable": true,
+        "username": "Pawdroid",
+        "repo": "Free-servers",
+        "commits": 3,
+        "exclude": "",
+        "push_to": ["free"]
+      },
+      {
+        "enable": true,
+        "username": "zhuhaiuk",
+        "repo": "free-nodes",
+        "commits": 3,
+        "exclude": "",
+        "push_to": ["free"]
+      },
+      {
+        "enable": true,
+        "username": "CNT-Cafe",
+        "repo": "Public-Configs",
+        "commits": 3,
+        "exclude": "",
+        "push_to": ["free"]
+      },
+      {
+        "enable": true,
+        "username": "morpheusadam",
+        "repo": "v2ray-config",
+        "commits": 3,
+        "exclude": "",
+        "push_to": ["free"]
+      },
+      {
+        "enable": true,
+        "username": "free18",
+        "repo": "v2ray",
+        "commits": 3,
+        "exclude": "",
+        "push_to": ["free"]
+      }
+    ],
     "pages": [],
     "scripts": []
   },

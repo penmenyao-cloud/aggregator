@@ -317,6 +317,10 @@ def aggregate(args: argparse.Namespace) -> None:
                         continue
 
                 # save to remote server
+                if not content or not content.strip():
+                    logger.error(f"empty converted content, skip push, group: {k}, target: {target}")
+                    workflow.cleanup(os.path.join(PATH, "subconverter"), [dest_file, "generate.ini"])
+                    continue
                 persisted = pushtool.push_to(
                     content=content,
                     item=process_config.storage.items.get(storage_name, StorageItem()),

@@ -10,7 +10,11 @@
         "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
         "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
         "https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt",
-        "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/United_States.txt"
+        "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/United_States.txt",
+        "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs_base64.txt",
+        "https://raw.githubusercontent.com/ninjastrikers/Nexus-nodes/main/configs/light.txt",
+        "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+        "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/all"
       ],
       "push_to": ["free"]
     }

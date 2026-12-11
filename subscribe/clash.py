@@ -75,6 +75,10 @@ def filter_proxies(proxies: list[dict[str, object]]) -> dict[str, object]:
     unique_proxies, hosts = [], defaultdict(list)
 
     for item in proxies:
+        fp = str(item.get("fingerprint", "") or "").strip()
+        if fp and fp.lower() not in ("chrome", "firefox", "safari", "ios", "android", "edge", "360", "qq", "random", "randomized") and not re.fullmatch(r"[0-9a-fA-F]+", fp):
+            logger.warning(f"drop proxy with invalid fingerprint, name={item.get('name', '')}, fingerprint={fp}")
+            continue
         if not proxy_exists(item, hosts):
             unique_proxies.append(item)
             key = endpoint_key(item)

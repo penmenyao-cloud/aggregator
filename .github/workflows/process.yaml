@@ -11,6 +11,9 @@ env:
   PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
   GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
   QUALITY_MIN_SCORE: "60"
+  QUALITY_FAIL_OPEN: "0"
+  QUALITY_MAX_WORKERS: "5"
+  QUALITY_DEADLINE_SECONDS: "600"
 jobs:
   process:
     runs-on: ubuntu-latest

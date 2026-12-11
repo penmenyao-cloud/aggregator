@@ -7,7 +7,10 @@
         "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
         "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
         "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt",
-        "https://raw.githubusercontent.com/free18/v2ray/main/v.txt"
+        "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
+        "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
+        "https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt",
+        "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/United_States.txt"
       ],
       "push_to": ["free"]
     }

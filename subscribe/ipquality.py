@@ -7,10 +7,13 @@
 # (0-100, higher = more trusted) plus geo/ASN flags. Proxies whose IP
 # scores below QUALITY_MIN_SCORE (default 60) are dropped.
 #
-# Fail-open by design: any lookup failure (DNS, HTTP error, timeout,
+# Fail-open by default: any lookup failure (DNS, HTTP error, timeout,
 # rate limit, unparsable reply) keeps the proxy, so a checker outage
-# never empties the subscription. A circuit breaker plus a global
-# deadline bound the total checking time when the checker is down.
+# never empties the subscription. Set QUALITY_FAIL_OPEN=0 for strict
+# mode, where only proxies with a known score >= QUALITY_MIN_SCORE
+# are kept and every unverified proxy is dropped. A circuit breaker
+# plus a global deadline bound the total checking time when the
+# checker is down.
 #
 # Results are cached on disk (QUALITY_CACHE_FILE) with a TTL so
 # repeated runs do not re-query the same IP; the workflow persists
@@ -174,7 +177,7 @@ def _save_cache(path: str, cache: dict) -> None:
 def filter_proxies(proxies, group: str = ""):
     """Drop proxies whose server IP trust_score is below the threshold.
 
-    Returns the filtered list. Lookup failures keep the proxy.
+    Returns the filtered list. Lookup failures keep the proxy unless QUALITY_FAIL_OPEN=0, which drops them.
     Always writes the per-run report file when the filter is enabled.
     """
     enabled = os.environ.get("QUALITY_CHECK_ENABLED", "1").strip() not in ("0", "false", "no")
@@ -185,6 +188,7 @@ def filter_proxies(proxies, group: str = ""):
         return proxies
 
     min_score = _env_int("QUALITY_MIN_SCORE", 60)
+    fail_open = os.environ.get("QUALITY_FAIL_OPEN", "1").strip() not in ("0", "false", "no")
     max_workers = max(1, _env_int("QUALITY_MAX_WORKERS", 10))
     timeout = max(5.0, _env_float("QUALITY_TIMEOUT", 15.0))
     ttl = max(0.0, _env_float("QUALITY_CACHE_TTL_HOURS", 24.0)) * 3600
@@ -245,11 +249,11 @@ def filter_proxies(proxies, group: str = ""):
         ip = server_ip.get(server)
         info = results.get(ip) if ip else None
         if not server:
-            keep, reason = True, "no_server_kept"
+            keep, reason = (True, "no_server_kept") if fail_open else (False, "no_server_dropped")
         elif not ip:
-            keep, reason = True, "unresolved_kept"
+            keep, reason = (True, "unresolved_kept") if fail_open else (False, "unresolved_dropped")
         elif info is None:
-            keep, reason = True, "lookup_failed_kept"
+            keep, reason = (True, "lookup_failed_kept") if fail_open else (False, "lookup_failed_dropped")
         elif info["score"] >= min_score:
             keep, reason = True, "ok"
         else:
